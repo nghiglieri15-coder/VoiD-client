@@ -1,58 +1,553 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090610">
 <title>VOID CLIENT</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;
- background:radial-gradient(circle at top,#321052,#090610 65%);
- color:white;font-family:Arial,sans-serif;
- display:flex;justify-content:center;align-items:center;
- text-align:center;padding:20px
+:root {
+  --purple: #a855f7;
+  --light: #d8b4fe;
+  --bg: #090610;
+  --panel: #160e20;
+  --border: #49305e;
+  --text: #ffffff;
+  --muted: #bdaaca;
 }
-main{max-width:750px;width:100%}
-.logo{
- width:85px;height:85px;margin:auto auto 25px;
- display:grid;place-items:center;border:2px solid #a855f7;
- border-radius:22px;font-size:42px;font-weight:bold;
- color:#d8b4fe;box-shadow:0 0 35px #9333ea
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #421566, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
 }
-h1{font-size:clamp(45px,10vw,85px);margin:0;letter-spacing:8px}
-h1 span{color:#a855f7}
-p{color:#c4b5d5;line-height:1.7}
-.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0}
-a{
- text-decoration:none;color:white;background:#782bd1;
- padding:15px 22px;border-radius:10px;font-weight:bold;
- border:1px solid #b77aff
+
+button, a { font: inherit; }
+
+button { cursor: pointer; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  border-bottom: 1px solid #ffffff18;
 }
-a:hover{background:#963ff0}
-.secondary{background:#191020;border-color:#593477}
-.panel{
- background:#160e20;border:1px solid #49305e;
- padding:20px;border-radius:14px;margin-top:25px
+
+.brand {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 4px;
 }
-small{color:#8e7b9e}
+
+.brand span { color: var(--purple); }
+
+.status {
+  color: #c4b5fd;
+  font-size: 12px;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 10px 45px;
+}
+
+.logo {
+  width: 85px;
+  height: 85px;
+  margin: auto auto 22px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--purple);
+  border-radius: 22px;
+  color: var(--light);
+  font-size: 43px;
+  font-weight: bold;
+  box-shadow: 0 0 35px #9333ea88;
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 15px #9333ea55; }
+  to { box-shadow: 0 0 45px #9333eaaa; }
+}
+
+h1 {
+  font-size: clamp(45px, 10vw, 85px);
+  letter-spacing: 8px;
+  margin: 0;
+}
+
+h1 span { color: var(--purple); }
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.btn {
+  padding: 14px 22px;
+  border-radius: 10px;
+  border: 1px solid #b77aff;
+  background: #782bd1;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: #963ff0;
+  transform: translateY(-2px);
+}
+
+.secondary {
+  background: #191020;
+  border-color: var(--border);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px;
+  margin-top: 22px;
+}
+
+.panel h2 { margin-top: 0; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.module {
+  background: #0e0915;
+  border: 1px solid #382449;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.module small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.toggle {
+  width: 43px;
+  height: 24px;
+  border: none;
+  border-radius: 20px;
+  background: #51415d;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.toggle::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: .2s;
+}
+
+.toggle.active {
+  background: var(--purple);
+}
+
+.toggle.active::after {
+  transform: translateX(19px);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.smallbtn {
+  background: #21152d;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 9px 13px;
+  border-radius: 8px;
+}
+
+.smallbtn:hover { border-color: var(--purple); }
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000c;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.overlay.open { display: flex; }
+
+.modal {
+  background: #160e20;
+  border: 1px solid var(--purple);
+  border-radius: 15px;
+  padding: 23px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modalhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close {
+  background: #281638;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 12px;
+}
+
+.setting {
+  padding: 13px 0;
+  border-bottom: 1px solid #ffffff15;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.setting input { accent-color: var(--purple); }
+
+.notice {
+  color: #c4b5d5;
+  background: #21152d;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #887995;
+  padding: 35px 10px;
+  font-size: 12px;
+}
+
+@media(max-width:650px) {
+  .grid { grid-template-columns: 1fr; }
+  header { padding: 18px; }
+  .hero { padding-top: 40px; }
+}
 </style>
 </head>
+
 <body>
+
+<header>
+  <div class="brand">VOID <span>CLIENT</span></div>
+  <div class="status">● LAUNCHER READY</div>
+</header>
+
 <main>
-<div class="logo">V</div>
-<h1>VOID <span>CLIENT</span></h1>
-<p>A new dimension of Minecraft PvP.</p>
-<div class="buttons">
-<a href="https://play-archive.eaglercraft.tech/eaglercraft-1-12-2-js/" target="_blank">PLAY EAGLERCRAFT</a>
-<a class="secondary" href="https://github.com/nghiglieri15-coder/VoiD-client">GITHUB</a>
-</div>
-<div class="panel">
-<h2>VOID CLIENT 1.12.2</h2>
-<p>Black and purple interface. Built for browser-based Eaglercraft.</p>
-<p><strong>Coming next:</strong> Client settings, HUD options and compatible modules.</p>
-</div>
-<p><small>VOID CLIENT · Independent community project · Not an official Minecraft product</small></p>
+
+<section class="hero">
+  <div class="logo">V</div>
+
+  <h1>VOID <span>CLIENT</span></h1>
+
+  <p class="subtitle">
+    A new dimension of Minecraft PvP.
+    <br>
+    Black. Purple. Unlimited possibilities.
+  </p>
+
+  <div class="buttons">
+    <a class="btn"
+       href="https://play-archive.eaglercraft.tech/eaglercraft-1-12-2-js/"
+       target="_blank"
+       rel="noopener">
+       ▶ PLAY EAGLERCRAFT
+    </a>
+
+    <button class="btn secondary" onclick="openSettings()">
+      CLIENT SETTINGS
+    </button>
+
+    <a class="btn secondary"
+       href="https://github.com/nghiglieri15-coder/VoiD-client"
+       target="_blank">
+       GITHUB
+    </a>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>VOID CLIENT 1.12.2</h2>
+  <p class="subtitle">
+    Browser-based Eaglercraft launcher with a custom
+    black and purple interface.
+  </p>
+  <div class="notice">
+    Game engine integration is separate from this launcher.
+    The Play button currently opens the external game.
+  </div>
+</section>
+
+<section class="panel">
+  <h2>MODULE MANAGER</h2>
+  <p class="subtitle">
+    Configure your launcher preferences.
+  </p>
+
+  <div class="grid" id="modules"></div>
+
+  <br>
+
+  <div class="toolbar">
+    <button class="smallbtn" onclick="setAll(true)">Enable all</button>
+    <button class="smallbtn" onclick="setAll(false)">Disable all</button>
+    <button class="smallbtn" onclick="resetSettings()">Reset</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>QUICK CONTROLS</h2>
+
+  <div class="toolbar">
+    <button class="smallbtn" onclick="openSettings()">Settings</button>
+    <button class="smallbtn" onclick="toggleFullscreen()">Fullscreen</button>
+    <button class="smallbtn" onclick="showAbout()">About VOID</button>
+  </div>
+</section>
+
 </main>
+
+<footer>
+  VOID CLIENT · Independent community project
+  <br>
+  Not affiliated with Mojang or Microsoft.
+</footer>
+
+<div class="overlay" id="settings">
+  <div class="modal">
+    <div class="modalhead">
+      <h2>VOID SETTINGS</h2>
+      <button class="close" onclick="closeSettings()">✕</button>
+    </div>
+
+    <div id="settingsList"></div>
+
+    <br>
+
+    <div class="notice">
+      Settings are saved in this browser.
+      These toggles currently control launcher preferences,
+      not Minecraft gameplay.
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="about">
+  <div class="modal">
+    <div class="modalhead">
+      <h2>ABOUT VOID</h2>
+      <button class="close" onclick="closeAbout()">✕</button>
+    </div>
+    <p class="subtitle">
+      VOID CLIENT is an independent browser launcher
+      project built around Eaglercraft 1.12.2.
+    </p>
+  </div>
+</div>
+
+<script>
+const defaults = {
+  fps: false,
+  coordinates: false,
+  keystrokes: false,
+  clock: true,
+  particles: true,
+  compact: false
+};
+
+const descriptions = {
+  fps: ["FPS Display", "Launcher demo indicator"],
+  coordinates: ["Coordinates", "Demo coordinate display"],
+  keystrokes: ["Keystrokes HUD", "Demo key display"],
+  clock: ["Clock", "Local clock preference"],
+  particles: ["Background Glow", "Purple visual effects"],
+  compact: ["Compact Layout", "Compact module spacing"]
+};
+
+let settings = {...defaults};
+
+try {
+  settings = {
+    ...defaults,
+    ...JSON.parse(localStorage.getItem("voidSettings") || "{}")
+  };
+} catch (error) {
+  settings = {...defaults};
+}
+
+function saveSettings() {
+  try {
+    localStorage.setItem(
+      "voidSettings",
+      JSON.stringify(settings)
+    );
+  } catch (error) {
+    console.warn("Settings could not be saved.");
+  }
+
+  render();
+}
+
+function render() {
+  const modules = document.getElementById("modules");
+  const settingsList = document.getElementById("settingsList");
+
+  modules.innerHTML = "";
+  settingsList.innerHTML = "";
+
+  Object.keys(settings).forEach(key => {
+    const [name, description] = descriptions[key];
+
+    const module = document.createElement("div");
+    module.className = "module";
+
+    const label = document.createElement("div");
+    const strong = document.createElement("strong");
+    const small = document.createElement("small");
+
+    strong.textContent = name;
+    small.textContent = description;
+
+    label.append(strong, small);
+
+    const toggle = document.createElement("button");
+    toggle.className = "toggle" + (settings[key] ? " active" : "");
+    toggle.type = "button";
+    toggle.setAttribute("role", "switch");
+    toggle.setAttribute("aria-checked", String(settings[key]));
+    toggle.setAttribute("aria-label", "Toggle " + name);
+
+    toggle.addEventListener("click", () => {
+      settings[key] = !settings[key];
+      saveSettings();
+    });
+
+    module.append(label, toggle);
+    modules.appendChild(module);
+
+    const row = document.createElement("div");
+    row.className = "setting";
+
+    const settingLabel = document.createElement("label");
+    settingLabel.textContent = name;
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = settings[key];
+
+    checkbox.addEventListener("change", () => {
+      settings[key] = checkbox.checked;
+      saveSettings();
+    });
+
+    row.append(settingLabel, checkbox);
+    settingsList.appendChild(row);
+  });
+
+  modules.style.gap = settings.compact ? "6px" : "12px";
+  document.body.style.background = settings.particles
+    ? "radial-gradient(circle at top,#421566,transparent 55%),#090610"
+    : "#090610";
+}
+
+function setAll(value) {
+  Object.keys(settings).forEach(key => {
+    settings[key] = value;
+  });
+  saveSettings();
+}
+
+function resetSettings() {
+  settings = {...defaults};
+  saveSettings();
+}
+
+function openSettings() {
+  document.getElementById("settings").classList.add("open");
+}
+
+function closeSettings() {
+  document.getElementById("settings").classList.remove("open");
+}
+
+function showAbout() {
+  document.getElementById("about").classList.add("open");
+}
+
+function closeAbout() {
+  document.getElementById("about").classList.remove("open");
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.();
+  } else {
+    document.exitFullscreen?.();
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeSettings();
+    closeAbout();
+  }
+});
+
+render();
+</script>
+
 </body>
 </html>
