@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOID CLIENT</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(circle at top,#321052,#090610 65%);
+ color:white;font-family:Arial,sans-serif;
+ display:flex;justify-content:center;align-items:center;
+ text-align:center;padding:20px
+}
+main{max-width:750px;width:100%}
+.logo{
+ width:85px;height:85px;margin:auto auto 25px;
+ display:grid;place-items:center;border:2px solid #a855f7;
+ border-radius:22px;font-size:42px;font-weight:bold;
+ color:#d8b4fe;box-shadow:0 0 35px #9333ea
+}
+h1{font-size:clamp(45px,10vw,85px);margin:0;letter-spacing:8px}
+h1 span{color:#a855f7}
+p{color:#c4b5d5;line-height:1.7}
+.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0}
+a{
+ text-decoration:none;color:white;background:#782bd1;
+ padding:15px 22px;border-radius:10px;font-weight:bold;
+ border:1px solid #b77aff
+}
+a:hover{background:#963ff0}
+.secondary{background:#191020;border-color:#593477}
+.panel{
+ background:#160e20;border:1px solid #49305e;
+ padding:20px;border-radius:14px;margin-top:25px
+}
+small{color:#8e7b9e}
+</style>
+</head>
+<body>
+<main>
+<div class="logo">V</div>
+<h1>VOID <span>CLIENT</span></h1>
+<p>A new dimension of Minecraft PvP.</p>
+<div class="buttons">
+<a href="https://play-archive.eaglercraft.tech/eaglercraft-1-12-2-js/" target="_blank">PLAY EAGLERCRAFT</a>
+<a class="secondary" href="https://github.com/nghiglieri15-coder/VoiD-client">GITHUB</a>
+</div>
+<div class="panel">
+<h2>VOID CLIENT 1.12.2</h2>
+<p>Black and purple interface. Built for browser-based Eaglercraft.</p>
+<p><strong>Coming next:</strong> Client settings, HUD options and compatible modules.</p>
+</div>
+<p><small>VOID CLIENT · Independent community project · Not an official Minecraft product</small></p>
+</main>
+</body>
+</html>
